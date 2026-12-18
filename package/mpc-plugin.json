@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "osirus1024p4",
+  "name": "Osirus 1024 P4",
+  "version": "1.0.1",
+  "kind": "instrument",
+  "uid": "4f735034",
+  "manufacturer": "sd88me",
+  "layout": "portable",
+  "so": "osirus.so",
+  "skin": "sd88me - VST - Osirus 1024 P4",
+  "folder": "portable/sd88me - VST - Osirus 1024 P4",
+  "extras": [
+    "osirus"
+  ],
+  "user_data": [
+    "osirus/roms",
+    "osirus/banks",
+    "osirus/favourites.dat"
+  ],
+  "retire": [],
+  "user_files": [
+    {
+      "path": "osirus/roms",
+      "label": "Virus ROMs",
+      "description": "Osirus needs a ROM from your own Access Virus A, B or C. Put one or more here; ROM NUMBER on the PLAY page picks which one runs.",
+      "hint": "A Virus B or C ROM is one 512 KB .bin file. A Virus A ROM is the OS update .mid file (and its presets .mid beside it).",
+      "rules": [
+        {
+          "label": "Virus ROM",
+          "ext": [
+            ".bin"
+          ],
+          "size": 524288,
+          "signature": "(C)ACCESS [",
+          "versions": [
+            {
+              "prefix": "vb",
+              "label": "Virus B"
+            },
+            {
+              "prefix": "vcl",
+              "label": "Virus B"
+            },
+            {
+              "prefix": "vrt",
+              "label": "Virus B"
+            },
+            {
+              "prefix": "vc",
+              "label": "Virus C"
+            },
+            {
+              "prefix": "vr_6",
+              "label": "Virus C"
+            },
+            {
+              "prefix": "vr",
+              "label": "Virus B"
+            },
+            {
+              "prefix": "v2",
+              "label": "Virus A"
+            }
+          ]
+        },
+        {
+          "label": "Virus OS update (.mid)",
+          "ext": [
+            ".mid"
+          ],
+          "size_min": 460800,
+          "size_max": 614400,
+          "header": "MThd",
+          "unverified": true,
+          "note": "Looks like a Virus OS update or presets file. The plugin checks it when it loads: a Virus A needs the OS update and the presets file together."
+        }
+      ]
+    }
+  ],
+  "arch": "aarch64",
+  "max_glibc": "2.35",
+  "os_compat": [
+    "3.x"
+  ],
+  "param_compat": 1,
+  "about": "Osirus 1024 P4 for ARM64 MPC. Requires your own compatible Virus ROM.",
+  "requires": "your own Virus ROM (A, B or C)",
+  "source_repo": "mkissing/osirus_mpc_optimized",
+  "license": "GPL-3.0-only",
+  "cpu": null,
+  "vst2": true
+}

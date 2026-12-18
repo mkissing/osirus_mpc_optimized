@@ -1,0 +1,14 @@
+{
+  "name": "Osirus 1024 P4",
+  "manufacturer": "sd88me",
+  "version": "1.0.1",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "0x4f735034",
+  "category": "Synth",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "file64": "osirus.so",
+  "license": "GPL-3.0-only",
+  "url": "https://github.com/mkissing/osirus_mpc_optimized"
+}

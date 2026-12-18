@@ -1,0 +1,16 @@
+/build/
+/skins/
+/out/
+__pycache__/
+.DS_Store
+*.so
+*.zip
+*.chunk
+*.dat
+*.[bB][iI][nN]
+*.[rR][oO][mM]
+*.[mM][iI][dD]
+*.[mM][iI][dD][iI]
+*.[sS][yY][xX]
+roms/
+banks/
