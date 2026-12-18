@@ -1,6 +1,8 @@
 # Osirus MPC Optimized
 
-**Osirus 1024 P4** is an open-source instrument for **64-bit ARM MPC standalone hardware**. It runs Access Virus A, B or C firmware through the DSP56300 emulator. P4 reduces memory use when you run several instances and expands the browser to 1,024 banks.
+**Osirus 1024 P4** is an open-source instrument for **64-bit ARM MPC standalone hardware**. It runs Access Virus A, B or C firmware through the DSP56300 emulator.
+
+P4 uses less RAM when running multiple instances and supports up to 1,024 banks. **MPC clock sync** now keeps the arpeggiator and tempo-synced delay in time with your project, even when you change the tempo. **Touchscreen fixes** let you open the FX2 delay menu and change the delay division without switching presets or resetting the rest of the sound.
 
 [Download the P4 plugin](https://github.com/mkissing/osirus_mpc_optimized/releases/download/v1.0.1-p4/Osirus-1024-P4-MPC-arm64.zip) · [Release notes](RELEASE.md) · [Build from source](BUILD.md) · [Credits](CREDITS.md)
 
