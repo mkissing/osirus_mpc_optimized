@@ -1,10 +1,16 @@
-# Osirus 1024 P4 for MPC · v1.0.1-p4
+# Osirus 1024 P4 for MPC · v1.0.1-sdk.1
 
-Download **Osirus-1024-P4-MPC-arm64.zip** for the installable instrument. The GitHub source archives are for developers. The plugin metadata retains version 1.0.1 and the tested P4 ID `OsP4`.
+Download **Osirus-1024-mpc-sdk.zip** for the installable instrument. The GitHub source archives are for developers. The plugin metadata retains version 1.0.1 and the tested P4 ID `OsP4`.
 
-**You need a compatible ARM64 MPC and your own Virus firmware.** Copy the extracted plugin folder to `VST2 Plugins`, add your firmware to `osirus/roms/` and optionally place your SysEx banks in `osirus/banks/`. Select **Osirus 1024 P4** after restarting or rescanning. Back up existing installations first. [Full instructions](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-p4/README.md)
+**You need a compatible ARM64 MPC and your own Virus firmware.** Copy only `sd88m2-nocolorsleft - VST - Osirus 1024` next to `INSTALL.txt` to `VST2 Plugins`, add your firmware to `VST/osirus/roms/` and optionally place your SysEx banks in `VST/osirus/banks/`. Select **Osirus 1024 P4** after restarting or rescanning. Back up existing installations first. [Full instructions](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-sdk.1/README.md)
 
-## Changes
+## SDK packaging update
+
+The ARM64 module is byte-for-byte identical to v1.0.1-p4. The folder name changes while the MPC still displays **Osirus 1024 P4**. The SDK layout has not yet been verified on hardware.
+
+When upgrading, move your old P4 folder outside scanned directories. Copy your own ROMs, banks and favourites.dat from the old `osirus/` into the new `VST/osirus/`. Keep only one P4 installation active.
+
+## P4 features
 
 - Browse up to 1,024 banks including ROM banks, with up to 128 patches per file.
 - Allocate JIT block metadata in groups of 256 entries as needed. Keep the direct DSP function table contiguous and defer the interpreter cache until first use.
@@ -30,6 +36,6 @@ The bank boundary, JIT cache, 43 menu targets and P4 tempo checks at 90/120/90 B
 
 ## Source and credits
 
-[Corresponding P4 source](https://github.com/mkissing/osirus_mpc_optimized/tree/v1.0.1-p4) · [Build instructions](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-p4/BUILD.md) · [GPL-3.0-only](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-p4/LICENSE)
+[Corresponding P4 source](https://github.com/mkissing/osirus_mpc_optimized/tree/v1.0.1-sdk.1) · [Build instructions](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-sdk.1/BUILD.md) · [GPL-3.0-only](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-sdk.1/LICENSE)
 
-Thanks to sd88me, The Usual Suspects, the DSP56300 contributors, Charles Vestal, Emre Babus and the MPC developer community. No ROM, bank dumps or samples are distributed. See [credits](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-p4/CREDITS.md) for additional licenses.
+Thanks to sd88me, The Usual Suspects, the DSP56300 contributors, Charles Vestal, Emre Babus and the MPC developer community. No ROM, bank dumps or samples are distributed. See [credits](https://github.com/mkissing/osirus_mpc_optimized/blob/v1.0.1-sdk.1/CREDITS.md) for additional licenses.

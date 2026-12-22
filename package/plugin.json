@@ -8,7 +8,7 @@
   "category": "Synth",
   "numInputs": 0,
   "numOutputs": 2,
-  "file64": "osirus.so",
+  "file64": "VST/osirus-arm64.so",
   "license": "GPL-3.0-only",
   "url": "https://github.com/mkissing/osirus_mpc_optimized"
 }

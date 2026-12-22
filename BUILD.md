@@ -1,6 +1,6 @@
 # Building Osirus 1024 P4
 
-The source archive contains the emulator, adapter, SDK headers, build scripts, skin inputs and two preset selectors. The build requires no ROM. Use a fresh checkout of tag `v1.0.1-p4`.
+The source archive contains the emulator, adapter, SDK headers, build scripts, skin inputs and two preset selectors. The build requires no ROM. Use a fresh checkout of tag `v1.0.1-sdk.1`.
 
 ## Native ARM64 Linux
 
@@ -15,13 +15,15 @@ build/venv/bin/python package-p4.py
 (cd build && sha256sum -c SHA256SUMS.txt)
 ```
 
-The build uses four jobs by default. Set `JOBS=2` on a memory-constrained builder. The module targets Cortex-A76 and exports VSTPluginMain. The portable ZIP and SHA256SUMS.txt are written under `build/`. Packaging regenerates the interface from the checked-in page art, layout and parameter definitions. The archive uses an explicit input list and creates empty ROM and bank directories. Never package your installed plugin folder.
+The build uses four jobs by default. Set `JOBS=2` on a memory-constrained builder. The module targets Cortex-A76 and exports VSTPluginMain. The SDK ZIP and SHA256SUMS.txt are written under `build/`. Packaging regenerates the interface from the checked-in page art, layout and parameter definitions. The archive uses an explicit input list and creates empty ROM and bank directories. Never package your installed plugin folder.
+
+The SDK ZIP uses plugin.json and version.xml. The legacy catalog templates mpc-plugin.json and plugin-meta.xml are excluded. For a packaging-only release, run `python3 tests/check_package.py build/Osirus-1024-mpc-sdk.zip --release` to enforce the original P4 binary hash.
 
 ## Checks
 
 The build runs the sparse-cache tests and a synthetic MIDI bank test that exercises the first 64 banks, later page boundaries, bank 1,024 and rejection of bank 1,025. Packaging checks the 43 popup mappings and referenced images.
 
-For optional playback tests, run `./build-p4.sh --host-test`. Use a private, disposable fixture directory outside the checkout containing `VST/osirus/roms/` with your own compatible Virus C ROM and optionally `VST/osirus/banks/` with test banks. The fixture path refers to the directory above VST. The offline harness uses a different folder convention from the installable ZIP.
+For optional playback tests, run `./build-p4.sh --host-test`. Use a private, disposable fixture directory outside the checkout containing `VST/osirus/roms/` with your own compatible Virus C ROM and optionally `VST/osirus/banks/` with test banks. The fixture path refers to the directory above VST. The fixture follows the SDK ZIP layout.
 
 ```sh
 export MPC_PLUGIN_FOLDER=/absolute/path/to/fixture
