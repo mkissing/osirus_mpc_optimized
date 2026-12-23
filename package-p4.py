@@ -12,9 +12,12 @@ if not module.is_file():
 subprocess.run([sys.executable, 'tools/make_tui.py'], check=True,
                env=dict(os.environ, OSIRUS_SKIN_OUT=str(skin)))
 subprocess.run([sys.executable, 'tests/check_skin.py', str(skin)], check=True)
-folder = 'sd88m2-nocolorsleft - VST - Osirus 1024'
+manifest = json.loads(Path('package/plugin.json').read_text())
+folder = f"{manifest['manufacturer']} - VST - {manifest['name']}"
+if any(c in folder for c in '/\\'):
+    sys.exit('Invalid plugin folder name')
 archive = build / 'Osirus-1024-mpc-sdk.zip'
-module_path = json.loads(Path('package/plugin.json').read_text())['file64']
+module_path = manifest['file64']
 assets = {module_path: module}
 for name in ['plugin.json','version.xml',
              'Presets/0000-Default.xpl','Presets/0001-INIT.xpl','Plugin Skins/browser_images/soundsmode.png']:

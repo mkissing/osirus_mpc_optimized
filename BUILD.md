@@ -1,6 +1,6 @@
 # Building Osirus 1024 P4
 
-The source archive contains the emulator, adapter, SDK headers, build scripts, skin inputs and two preset selectors. The build requires no ROM. Use a fresh checkout of tag `v1.0.1-sdk.1`.
+The source archive contains the emulator, adapter, SDK headers, build scripts, skin inputs and two preset selectors. The build requires no ROM. Use a fresh checkout of tag `v1.0.1-sdk.1-fix1`.
 
 ## Native ARM64 Linux
 
@@ -17,7 +17,7 @@ build/venv/bin/python package-p4.py
 
 The build uses four jobs by default. Set `JOBS=2` on a memory-constrained builder. The module targets Cortex-A76 and exports VSTPluginMain. The SDK ZIP and SHA256SUMS.txt are written under `build/`. Packaging regenerates the interface from the checked-in page art, layout and parameter definitions. The archive uses an explicit input list and creates empty ROM and bank directories. Never package your installed plugin folder.
 
-The SDK ZIP uses plugin.json and version.xml. The legacy catalog templates mpc-plugin.json and plugin-meta.xml are excluded. For a packaging-only release, run `python3 tests/check_package.py build/Osirus-1024-mpc-sdk.zip --release` to enforce the original P4 binary hash.
+The MPC uses the exact manufacturer and plugin name for skin lookup. The package script derives the folder from plugin.json. Keep these fields in sync with the compiled module. The SDK ZIP uses plugin.json and version.xml. The legacy catalog templates mpc-plugin.json and plugin-meta.xml are excluded. For a packaging-only release, run `python3 tests/check_package.py build/Osirus-1024-mpc-sdk.zip --release` to enforce the original P4 binary hash.
 
 ## Checks
 

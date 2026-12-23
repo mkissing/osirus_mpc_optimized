@@ -8,14 +8,14 @@ import zipfile
 
 vendor = 'sd88me'
 name = 'Osirus 1024 P4'
-folder = 'sd88m2-nocolorsleft - VST - Osirus 1024'
+folder = f'{vendor} - VST - {name}'
 module = 'VST/osirus-arm64.so'
 uid = '4f735034'
 with zipfile.ZipFile(sys.argv[1]) as z:
     paths = z.namelist()
     assert z.testzip() is None and len(paths) == len(set(paths))
-    assert {p.split('/')[0] for p in paths} == {folder, 'INSTALL.txt'}, 'Wrong ZIP root'
-    assert folder in z.read('INSTALL.txt').decode()
+    assert {p.split('/')[0] for p in paths} == {folder, 'INSTALL.txt'}, f'MPC skin lookup requires {folder}'
+    assert f'VST2 Plugins/{folder}/plugin.json' in z.read('INSTALL.txt').decode()
     def read(path):
         return z.read(folder + '/' + path)
     manifest = json.loads(read('plugin.json'))
@@ -32,7 +32,9 @@ with zipfile.ZipFile(sys.argv[1]) as z:
     for directory in ('roms', 'banks'):
         assert read('VST/osirus/' + directory + '/') == b''
     assert not any(p.lower().endswith(('.mid','.bin','.syx','.rom','.dat')) for p in paths)
-    assert read('Plugin Skins/TUI.json') and read('version.xml') and read('LICENSE')
+    assert read('version.xml') and read('LICENSE')
+    for skin in ('TUI.json', 'Q-Links.json'):
+        assert json.loads(read('Plugin Skins/' + skin))
     presets = [p for p in paths if p.endswith('.xpl')]
     assert len(presets) == 2
     for p in presets:

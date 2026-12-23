@@ -5,11 +5,11 @@ Osirus 1024 for ARM64 MPC
 2. Copy this entire folder next to INSTALL.txt into VST2 Plugins at the
    root of your MPC drive.
 
-   sd88m2-nocolorsleft - VST - Osirus 1024
+   sd88me - VST - Osirus 1024 P4
 
    Check the resulting path before starting the MPC.
 
-   VST2 Plugins/sd88m2-nocolorsleft - VST - Osirus 1024/plugin.json
+   VST2 Plugins/sd88me - VST - Osirus 1024 P4/plugin.json
 
 3. Inside that plugin folder, put your own compatible firmware in
    VST/osirus/roms/ and optional SysEx banks in VST/osirus/banks/.
@@ -17,7 +17,11 @@ Osirus 1024 for ARM64 MPC
 4. Enable external plugins and restart or rescan. Choose Osirus 1024 P4
    in the MPC. The internal name and ID are unchanged.
 
-Upgrading from the earlier P4 ZIP
+If your previous SDK installation shows generic controls, rename
+the existing plugin folder to the exact name in step 2 and restart
+the MPC. Keep the existing VST/osirus/ folder and its contents.
+
+Upgrading from the original non-SDK P4 ZIP
 Move the old P4 folder outside the scanned plugin directories after
 backing it up. Copy your old osirus/roms/, osirus/banks/ and optional
 osirus/favourites.dat into VST/osirus/ in the new folder. Keep only one
